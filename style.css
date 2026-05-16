@@ -1,0 +1,458 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    background: #080f1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* ESTRELLAS */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite;
+    opacity: 0;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: var(--op);
+        transform: scale(1);
+    }
+}
+
+/* CONFETI CANVAS */
+.confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* WRAPPER */
+.wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    z-index: 1;
+}
+
+.title {
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-family: sans-serif;
+    letter-spacing: 6px;
+    font-size: 18px;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(255, 46, 99, 0.4);
+    z-index: 20;
+}
+
+/* NOMBRE */
+.cake-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.person-name {
+    color: #ffdd88;
+    font-family: sans-serif;
+    font-size: 18px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px rgba(255, 220, 100, 0.7);
+    animation: nameGlow 2s ease-in-out infinite;
+    /* ✏️ cambia el texto en el HTML donde dice "TU NOMBRE AQUÍ" */
+}
+
+@keyframes nameGlow {
+    50% {
+        text-shadow: 0 0 30px rgba(255, 220, 100, 1), 0 0 60px rgba(255, 180, 50, 0.5);
+    }
+}
+
+/* TORTA */
+.cake-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    gap: 8px;
+}
+
+.cake-svg {
+    width: 280px;
+    height: 300px;
+    filter: drop-shadow(0 0 25px rgba(255, 170, 0, 0.2));
+    transition: filter 0.3s;
+}
+
+.cake-wrap:hover .cake-svg {
+    filter: drop-shadow(0 0 35px rgba(255, 170, 0, 0.4));
+}
+
+.hint {
+    color: rgba(255, 255, 255, 0.4);
+    font-family: sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* CONTAINER ROSA */
+.container {
+    position: relative;
+    width: 130px;
+    height: 260px;
+    flex-shrink: 0;
+}
+
+.glass {
+    position: absolute;
+    height: 150px;
+    width: 100px;
+    background: #122139;
+    border-radius: 220px 200px 0 0;
+    top: 100px;
+}
+
+.glass:before {
+    content: "";
+    height: 7px;
+    width: 7px;
+    border: 7px solid #122139;
+    border-radius: 100%;
+    position: absolute;
+    left: 41px;
+    top: -18px;
+}
+
+.glass:after {
+    content: "";
+    position: absolute;
+    height: 10px;
+    width: 125px;
+    background: #3e0202;
+    top: 100%;
+    left: -13%;
+}
+
+.shine {
+    width: 6px;
+    height: 75px;
+    background: rgb(255, 255, 255);
+    opacity: 0.2;
+    position: absolute;
+    left: 85%;
+    top: 18%;
+    border-radius: 100px;
+}
+
+.shine:before {
+    content: "";
+    width: 6px;
+    height: 14px;
+    position: absolute;
+    background: white;
+    top: 80px;
+    border-radius: 100px;
+}
+
+.rose {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    top: 90px;
+    left: 15px;
+    z-index: 5;
+    animation: sway 4s ease-in-out infinite;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 0 8px rgba(255, 80, 120, 0.5));
+}
+
+@keyframes sway {
+
+    0%,
+    100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+.leaves>div:nth-child(1) {
+    position: absolute;
+    width: 18px;
+    height: 30px;
+    border-radius: 40px 5px 40px 20px;
+    background: #054c05;
+    transform-origin: bottom;
+    transform: rotate(30deg);
+    top: 138px;
+    left: 45px;
+    box-shadow: inset -3px 3px #066406;
+    z-index: 3;
+}
+
+
+.leaves>div:nth-child(2) {
+    position: absolute;
+    width: 4.2px;
+    height: 100px;
+    background: #054c05;
+    top: 140px;
+    left: 47px;
+    border-radius: 0 0 100px 100px;
+    z-index: 2;
+}
+
+.leaves>div:nth-child(3) {
+    position: absolute;
+    width: 18px;
+    height: 30px;
+    border-radius: 40px 5px 40px 20px;
+    background: #054c05;
+    transform-origin: bottom;
+    transform: rotate(-70deg);
+    top: 155px;
+    left: 45px;
+    box-shadow: inset -3px 3px #066406;
+    z-index: 3;
+}
+
+.leaves>div:nth-child(4) {
+    position: absolute;
+    width: 18px;
+    height: 30px;
+    border-radius: 40px 5px 40px 20px;
+    background: #054c05;
+    transform-origin: bottom;
+    transform: rotate(30deg);
+    top: 180px;
+    left: 45px;
+    box-shadow: inset -3px 3px #066406;
+    z-index: 3;
+}
+
+.thorns>div {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.thorns>div:nth-child(odd) {
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 4px solid #054c05;
+    left: 68px;
+}
+
+.thorns>div:nth-child(even) {
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 4px solid #054c05;
+    left: 60px;
+}
+
+.thorns>div:nth-child(1) {
+    top: 168px;
+}
+
+.thorns>div:nth-child(2) {
+    top: 135px;
+}
+
+.thorns>div:nth-child(4) {
+    top: 178px;
+}
+
+.deadPetals>div {
+    position: absolute;
+    background: #d52d58;
+    width: 13px;
+    height: 10px;
+    top: 136px;
+    border-radius: 0 20px 0 20px;
+    box-shadow: 0 0 20px rgba(245, 148, 184, 0.5);
+    z-index: 4;
+}
+
+.deadPetals>div:nth-child(1) {
+    left: 40px;
+    transform: rotate(-30deg);
+    animation: falling 20s 4s ease-in-out infinite;
+}
+
+.deadPetals>div:nth-child(2) {
+    left: 43px;
+    transform: rotate(-30deg);
+    animation: falling 20s 8s ease-in-out infinite;
+}
+
+.deadPetals>div:nth-child(3) {
+    left: 50px;
+    transform: rotate(-90deg);
+    animation: falling 20s 12s ease-in-out infinite;
+}
+
+.deadPetals>div:nth-child(4) {
+    left: 51px;
+    transform: rotate(-90deg);
+    animation: falling 20s 16s ease-in-out infinite;
+}
+
+@keyframes falling {
+    20% {
+        top: 250px;
+        background: #9d193b;
+    }
+
+    100% {
+        top: 250px;
+        opacity: 0;
+    }
+}
+
+/* MENSAJE SECRETO */
+.secret-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    padding-bottom: 40px;
+}
+
+.secret-overlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.secret-card {
+    background: linear-gradient(135deg, #0e7cae86, #1e2333, #1190b390);
+    border: 1px solid rgba(15, 154, 204, 0.4);
+    border-radius: 20px;
+    padding: 40px 50px;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(255, 100, 140, 0.3), inset 0 0 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: cardIn 0.5s ease-out;
+}
+
+@keyframes cardIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.secret-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.secret-close:hover {
+    color: white;
+}
+
+.secret-stars {
+    font-size: 22px;
+    margin: 6px 0;
+}
+
+.secret-text {
+    color: white;
+    font-family: sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+    letter-spacing: 1px;
+    text-align: left;
+    margin: 12px 0;
+    min-height: auto;
+    /* ✏️ el texto viene del JS — busca secretMessage */
+}
+
+/* BOTÓN MÚSICA */
+.music-btn {
+    position: fixed;
+    top: 600px;
+    right: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 50;
+    transition: background 0.2s;
+    backdrop-filter: blur(6px);
+}
+
+.music-btn:hover {
+    background: rgba(30, 165, 154, 0.66);
+}
